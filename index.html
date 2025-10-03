@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code McSandy - Offline IDE</title>
+    <!-- Tailwind CSS CDN (cached by SW) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <!-- CodeMirror CDN (cached by SW) -->
+	        <script src="https://cdn.jsdelivr.net/npm/pyodide@0.22.1/pyodide.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script> <!-- HTML -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <!-- Pyodide (loaded dynamically in JS, cached by SW) -->
+    <meta name="theme-color" content="#3b82f6">
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+    <header class="bg-gray-800 p-4 shadow-lg">
+        <h1 class="text-2xl font-bold">Code McSandy - Offline IDE</h1>
+        <p class="text-sm text-gray-400">HTML/CSS/JS/Python with Pyodide. Offline-first PWA.</p>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Editor Sidebar -->
+        <div id="editor-container" class="w-1/2 bg-gray-800 border-r border-gray-700 p-4 overflow-auto">
+            <div class="flex mb-4">
+                <div class="flex-1">
+                    <button id="html-tab" class="tab-btn bg-blue-600 px-4 py-2 rounded-l mr-px">HTML</button>
+                    <button id="css-tab" class="tab-btn bg-gray-700 px-4 py-2 mr-px">CSS</button>
+                    <button id="js-tab" class="tab-btn bg-gray-700 px-4 py-2 mr-px">JS</button>
+                    <button id="py-tab" class="tab-btn bg-gray-700 px-4 py-2 rounded-r">Python</button>
+                </div>
+                <div class="space-x-2">
+                    <button id="new-file" class="bg-blue-500 px-3 py-2 rounded text-sm">New File</button>
+                    <button id="import-json" class="bg-indigo-600 px-3 py-2 rounded text-sm">Import JSON</button>
+                    <button id="export-html" class="bg-purple-600 px-3 py-2 rounded text-sm">Export HTML</button>
+                </div>
+            </div>
+            
+            <!-- File explorer sidebar -->
+            <div class="flex mb-4">
+                <div class="w-1/4 bg-gray-700 rounded-l p-2 overflow-y-auto" style="max-height: 200px;">
+                    <div class="text-sm font-bold mb-2">Files</div>
+                    <div id="file-explorer" class="space-y-1"></div>
+                </div>
+                <textarea id="editor" class="w-3/4 h-96 bg-gray-900 rounded-r p-2"></textarea>
+            </div>
+            
+            <div class="mt-4 flex space-x-2">
+                <button id="run-web" class="bg-green-600 px-4 py-2 rounded">Run Web</button>
+                <button id="run-py" class="bg-green-600 px-4 py-2 rounded">Run Python</button>
+                <button id="save-file" class="bg-blue-600 px-4 py-2 rounded">Save</button>
+                <button id="clear-output" class="bg-red-600 px-4 py-2 rounded">Clear Output</button>
+            </div>
+        </div>
+
+        <!-- Preview/Output Pane -->
+        <div id="preview-container" class="w-1/2 bg-black p-4 overflow-auto">
+            <div id="web-preview">
+                <iframe id="preview-iframe" class="w-full h-full border-0 bg-white"></iframe>
+            </div>
+            <div id="py-output" class="hidden text-green-400 font-mono text-sm whitespace-pre-wrap">
+                Python console output will appear here...
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').then(reg => console.log('SW registered')).catch(err => console.log('SW failed', err));
+        }
+    </script>
+    <!-- Load App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
